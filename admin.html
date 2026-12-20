@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TypeMaster - Command Console</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white'>⌨</text></svg>">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="brand">
+    <span class="logo-box">⌨</span>
+    <div>
+      <h2>TypeMaster</h2>
+      <small>HUD Typing Platform</small>
+    </div>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Typing Test</a>
+    <a href="tips.html">Trainer</a>
+    <a href="shortcuts.html">Shortcut Quiz</a>
+    <a href="progress.html">Dashboard</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+
+  <div class="nav-actions">
+    <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    <div id="authArea"></div>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+  </div>
+</nav>
+
+
+<main class="container page-container">
+
+  <!-- DASH HEAD -->
+  <header class="dash-head">
+    <div>
+      <span class="eyebrow">ADMIN // SECURE CHANNEL</span>
+      <h1>Command Console</h1>
+      <p id="dashSub">SYSTEM TIME · —</p>
+    </div>
+
+    <div class="dash-actions">
+      <button id="refreshBtn" class="secondary-btn" type="button">⟳ Refresh</button>
+      <button id="signOutBtn" class="ghost-btn" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- BOOT / ACCESS STATE -->
+  <div id="bootState" class="state-block state-loading">Establishing secure admin session…</div>
+
+  <section id="deniedPanel" class="panel hidden">
+    <div class="panel-head">
+      <h2 class="panel-title">Administrator access required<small>HTTP 403 · Forbidden</small></h2>
+    </div>
+    <div class="alert alert-error">
+      Your account does not hold administrator privileges on this platform. Sign in with an administrator
+      account to open the Command Console, or return to the site.
+    </div>
+    <div class="modal-actions">
+      <a class="primary-btn" href="login.html">Go to Sign In</a>
+      <a class="secondary-btn" href="index.html">Back to site</a>
+    </div>
+  </section>
+
+  <!-- CONSOLE -->
+  <div id="adminContent" class="admin-layout hidden">
+
+    <aside class="admin-sidebar">
+      <div class="side-label">SECTIONS</div>
+
+      <button type="button" class="admin-nav-item active" data-section="overview">
+        <span class="ico">▦</span> Overview
+      </button>
+      <button type="button" class="admin-nav-item" data-section="users">
+        <span class="ico">👥</span> Users
+      </button>
+      <button type="button" class="admin-nav-item" data-section="tests">
+        <span class="ico">🧪</span> Tests
+      </button>
+      <button type="button" class="admin-nav-item" data-section="analytics">
+        <span class="ico">📈</span> Analytics
+      </button>
+      <button type="button" class="admin-nav-item" data-section="feedback">
+        <span class="ico">💬</span> Feedback
+        <span class="badge nav-count hidden" id="feedbackNewBadge">0</span>
+      </button>
+      <button type="button" class="admin-nav-item" data-section="settings">
+        <span class="ico">⚙</span> Settings
+      </button>
+      <button type="button" class="admin-nav-item" data-section="profile">
+        <span class="ico">👤</span> Profile
+      </button>
+
+      <div class="admin-side-foot">
+        <button id="backToSiteBtn" class="mini-btn" type="button">← Back to site</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+
+      <!-- ================= OVERVIEW ================= -->
+      <section id="section-overview" class="tab-panel active">
+        <div id="overviewState"></div>
+
+        <div id="overviewContent" class="hidden">
+          <div class="admin-stack">
+            <div class="grid-4">
+              <div class="kpi">
+                <span class="stat-label">Total Users</span>
+                <strong class="stat-value" id="kpiTotalUsers">—</strong>
+                <span class="stat-sub">Registered accounts</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">Total Tests</span>
+                <strong class="stat-value" id="kpiTotalTests">—</strong>
+                <span class="stat-sub">All time</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">Active Users 7d</span>
+                <strong class="stat-value" id="kpiActiveUsers">—</strong>
+                <span class="stat-sub">Signed in this week</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">Avg Platform WPM</span>
+                <strong class="stat-value" id="kpiAvgWpm">—</strong>
+                <span class="stat-sub">Every recorded test</span>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="kpi">
+                <span class="stat-label">Avg Accuracy</span>
+                <strong class="stat-value" id="kpiAvgAcc">—</strong>
+                <span class="stat-sub">Platform-wide</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">Tests Today</span>
+                <strong class="stat-value" id="kpiTestsToday">—</strong>
+                <span class="stat-sub" id="kpiTestsTodaySub">Completed today</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">New Registrations 7d</span>
+                <strong class="stat-value" id="kpiNewUsers">—</strong>
+                <span class="stat-sub" id="kpiNewUsersSub">Last 7 days</span>
+              </div>
+              <div class="kpi">
+                <span class="stat-label">Suspended Users</span>
+                <strong class="stat-value" id="kpiSuspended">—</strong>
+                <span class="stat-sub">Blocked accounts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Recent registrations<small>Last 5 accounts created</small></h2>
+              </div>
+              <div id="recentUsersHost"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Top performers<small>Highest best WPM · active accounts</small></h2>
+              </div>
+              <div id="topPerformersHost"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Tests per day<small>Platform-wide · last 30 days</small></h2>
+            </div>
+            <div id="overviewChart" class="chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= USERS ================= -->
+      <section id="section-users" class="tab-panel">
+        <div class="filter-bar">
+          <input type="search" id="userSearch" placeholder="Search name or email…" aria-label="Search users">
+          <select id="userStatusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="suspended">Suspended</option>
+          </select>
+          <select id="userRoleFilter" aria-label="Filter by role">
+            <option value="">All roles</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <span class="spacer"></span>
+          <button id="userRefreshBtn" class="mini-btn solid" type="button">Refresh</button>
+        </div>
+
+        <div id="usersState"></div>
+
+        <div id="usersContent" class="hidden">
+          <div id="usersHost"></div>
+        </div>
+      </section>
+
+      <!-- ================= TESTS ================= -->
+      <section id="section-tests" class="tab-panel">
+        <div class="filter-bar">
+          <input type="search" id="testSearch" placeholder="Search user name or email…" aria-label="Search tests">
+          <select id="testDifficulty" aria-label="Filter by difficulty">
+            <option value="">All difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <input type="date" id="testFrom" aria-label="From date">
+          <input type="date" id="testTo" aria-label="To date">
+          <span class="spacer"></span>
+          <button id="testRefreshBtn" class="mini-btn solid" type="button">Refresh</button>
+        </div>
+
+        <div id="testsState"></div>
+
+        <div id="testsContent" class="hidden">
+          <div id="testsHost"></div>
+        </div>
+      </section>
+
+      <!-- ================= ANALYTICS ================= -->
+      <section id="section-analytics" class="tab-panel">
+        <div id="rangeBtns" class="timer-options">
+          <button type="button" class="time-btn" data-range="7">7 days</button>
+          <button type="button" class="time-btn active" data-range="30">30 days</button>
+          <button type="button" class="time-btn" data-range="90">90 days</button>
+        </div>
+
+        <div id="analyticsState"></div>
+
+        <div id="analyticsContent" class="hidden">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Tests per day<small>Volume across the range</small></h2>
+              </div>
+              <div id="chartTestsDay" class="chart-box"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">WPM distribution<small>Bucketed test speeds</small></h2>
+              </div>
+              <div id="chartWpmDist" class="chart-box"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Accuracy distribution<small>How precise the tests were</small></h2>
+              </div>
+              <div id="chartAccDist" class="chart-box"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Difficulty breakdown<small>Tests by difficulty level</small></h2>
+              </div>
+              <div id="chartDifficulty" class="chart-box"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Most active users<small>Tests completed in range</small></h2>
+              </div>
+              <div id="chartTopUsers" class="chart-box"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Registrations per day<small>New accounts in range</small></h2>
+              </div>
+              <div id="chartRegs" class="chart-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEEDBACK ================= -->
+      <section id="section-feedback" class="tab-panel">
+        <div class="filter-bar">
+          <span class="cell-muted">Messages filed through the support chatbot widget · newest first</span>
+          <span class="spacer"></span>
+          <button id="feedbackRefreshBtn" class="mini-btn solid" type="button">Refresh</button>
+        </div>
+
+        <div id="feedbackState"></div>
+
+        <div id="feedbackContent" class="hidden">
+          <div id="feedbackHost"></div>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section id="section-settings" class="tab-panel">
+        <div id="settingsState"></div>
+
+        <div id="settingsContent" class="hidden">
+          <div class="alert alert-info">
+            These switches affect the live platform immediately: disabling registration blocks new sign-ups,
+            disabling the leaderboard hides rankings for every visitor, and the site notice is shown to all users.
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Platform switches<small>Applied site-wide</small></h2>
+            </div>
+
+            <div class="switch-row">
+              <label for="setRegistration">
+                <strong>Registration enabled</strong>
+                <small>Allow new visitors to create accounts.</small>
+              </label>
+              <input type="checkbox" class="switch" id="setRegistration">
+            </div>
+
+            <div class="switch-row">
+              <label for="setLeaderboard">
+                <strong>Leaderboard enabled</strong>
+                <small>Show the public rankings page.</small>
+              </label>
+              <input type="checkbox" class="switch" id="setLeaderboard">
+            </div>
+
+            <div class="form-field">
+              <label for="setNotice">Site notice</label>
+              <input type="text" id="setNotice" maxlength="500"
+                placeholder="Message shown to every visitor (max 500 characters)">
+            </div>
+
+            <div id="settingsMsg"></div>
+
+            <button id="settingsSaveBtn" class="primary-btn" type="button">Save settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROFILE ================= -->
+      <section id="section-profile" class="tab-panel">
+        <div id="profileState"></div>
+
+        <div id="profileContent" class="hidden">
+          <div id="profileSummary" class="result-grid"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Account details<small>Name and email address</small></h2>
+              </div>
+
+              <div class="form-field">
+                <label for="profileName">Display name</label>
+                <input type="text" id="profileName" maxlength="60" autocomplete="name">
+              </div>
+
+              <div class="form-field">
+                <label for="profileEmail">Email address</label>
+                <input type="email" id="profileEmail" maxlength="254" autocomplete="email">
+              </div>
+
+              <div id="profileMsg"></div>
+
+              <button id="profileSaveBtn" class="primary-btn" type="button">Save profile</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Change password<small>Confirm with your current password</small></h2>
+              </div>
+
+              <div class="form-field">
+                <label for="pwCurrent">Current password</label>
+                <input type="password" id="pwCurrent" autocomplete="current-password">
+              </div>
+
+              <div class="form-field">
+                <label for="pwNew">New password</label>
+                <input type="password" id="pwNew" autocomplete="new-password">
+              </div>
+
+              <div id="pwMsg"></div>
+
+              <button id="pwSaveBtn" class="primary-btn" type="button">Update password</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+    <div class="footer-links">
+      <a href="index.html">Typing Test</a>
+      <a href="progress.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="tips.html">Trainer</a>
+      <a href="shortcuts.html">Quiz</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- USER PROFILE MODAL -->
+<div id="userModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+  <div class="modal-content wide">
+    <button id="userModalClose" class="close-modal" type="button" aria-label="Close dialog">×</button>
+    <div class="panel-head">
+      <h2 class="panel-title" id="userModalTitle">User profile<small id="userModalSub">Loading…</small></h2>
+    </div>
+    <div id="userModalBody"></div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-content">
+    <button id="confirmModalClose" class="close-modal" type="button" aria-label="Close dialog">×</button>
+    <span class="eyebrow">DESTRUCTIVE ACTION</span>
+    <h2 class="panel-title" id="confirmTitle">Delete account</h2>
+    <p class="cell-muted" id="confirmDesc"></p>
+
+    <div id="confirmMsg"></div>
+
+    <div class="form-field">
+      <label id="confirmEmailLabel" for="confirmEmailInput">Type the exact account email to confirm</label>
+      <input type="text" id="confirmEmailInput" autocomplete="off" spellcheck="false"
+        placeholder="user@example.com">
+    </div>
+
+    <div class="modal-actions">
+      <button id="confirmDeleteBtn" class="danger-btn" type="button" disabled>Delete permanently</button>
+      <button id="confirmCancelBtn" class="secondary-btn" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEST RECORD MODAL -->
+<div id="testModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+  <div class="modal-content wide">
+    <button id="testModalClose" class="close-modal" type="button" aria-label="Close dialog">×</button>
+    <div class="panel-head">
+      <h2 class="panel-title" id="testModalTitle">Test record<small id="testModalSub">Full detail</small></h2>
+    </div>
+    <div id="testModalBody"></div>
+  </div>
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

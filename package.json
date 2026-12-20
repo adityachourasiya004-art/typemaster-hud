@@ -1,0 +1,28 @@
+{
+  "name": "typemaster-hud",
+  "version": "3.0.0",
+  "private": true,
+  "description": "TypeMaster - futuristic HUD typing test platform on Firebase (Auth + Firestore + Hosting) with Google sign-in, persistent storage, analytics and role-based admin controls",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "create-admin": "node server/create-admin.js",
+
+    "emulators": "firebase emulators:start",
+    "emulators:demo": "firebase emulators:start --project demo-typemaster",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
+    "open": "firebase open",
+
+    "test": "npm run test:legacy && npm run test:rules",
+    "test:legacy": "node test/run-legacy.js",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-typemaster \"node test/rules.test.js\"",
+    "grant-admin": "node scripts/grant-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

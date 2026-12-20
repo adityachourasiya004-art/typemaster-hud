@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shortcut Quiz - TypeMaster</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white'>⌨</text></svg>">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="brand">
+    <span class="logo-box">⌨</span>
+    <div>
+      <h2>TypeMaster</h2>
+      <small>HUD Typing Platform</small>
+    </div>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Typing Test</a>
+    <a class="active" href="shortcuts.html">Shortcut Quiz</a>
+    <a href="tips.html">Trainer</a>
+    <a href="progress.html">Dashboard</a>
+    <a href="leaderboard.html">Leaderboard</a>
+  </div>
+
+  <div class="nav-actions">
+    <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    <div id="authArea"></div>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+  </div>
+</nav>
+
+
+<main class="container page-container">
+
+  <section class="page-hero">
+    <span class="badge">🧠 INTERACTIVE LEARNING</span>
+
+    <h1>Master Keyboard <span>Shortcuts</span></h1>
+
+    <p>
+      Learn useful shortcuts for Windows, browsers, Microsoft Office and programming.
+      Test yourself with randomized questions.
+    </p>
+  </section>
+
+
+  <section id="quizSetup" class="quiz-setup">
+
+    <h2>Choose Your Challenge</h2>
+
+    <div class="quiz-category-grid">
+
+      <button class="quiz-category active" data-quiz="mixed">
+        🎯
+        <strong>Mixed</strong>
+        <span>Everything</span>
+      </button>
+
+      <button class="quiz-category" data-quiz="windows">
+        🪟
+        <strong>Windows</strong>
+        <span>System shortcuts</span>
+      </button>
+
+      <button class="quiz-category" data-quiz="browser">
+        🌐
+        <strong>Browser</strong>
+        <span>Web shortcuts</span>
+      </button>
+
+      <button class="quiz-category" data-quiz="office">
+        📄
+        <strong>MS Office</strong>
+        <span>Document shortcuts</span>
+      </button>
+
+      <button class="quiz-category" data-quiz="developer">
+        💻
+        <strong>Developer</strong>
+        <span>Coding shortcuts</span>
+      </button>
+
+    </div>
+
+    <button id="startQuizBtn" class="primary-btn big-btn">
+      Start Quiz →
+    </button>
+
+  </section>
+
+
+  <section id="quizBox" class="quiz-box hidden">
+
+    <div class="quiz-progress">
+      <span id="questionCount">Question 1 / 10</span>
+      <span id="quizScore">Score: 0</span>
+    </div>
+
+    <div class="progress-line">
+      <i id="quizProgress"></i>
+    </div>
+
+    <div class="question-card">
+
+      <div class="question-icon">⌨️</div>
+
+      <h2 id="quizQuestion">
+        Loading question...
+      </h2>
+
+      <div id="quizOptions" class="quiz-options"></div>
+
+    </div>
+
+  </section>
+
+
+  <section id="quizReward" class="reward-card hidden">
+
+    <div class="reward-icon">🏆</div>
+
+    <span>QUIZ COMPLETED</span>
+
+    <h1 id="rewardTitle">Shortcut Ninja!</h1>
+
+    <p id="rewardText"></p>
+
+    <div class="reward-score">
+      <strong id="finalQuizScore">0 / 10</strong>
+      <span>Your Score</span>
+    </div>
+
+    <div class="xp-reward">
+      ⭐ <strong id="quizXp">+0 XP</strong>
+    </div>
+
+    <button id="restartQuizBtn" class="primary-btn">
+      Play Again
+    </button>
+
+  </section>
+
+
+  <section class="shortcut-cheatsheet">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">QUICK REFERENCE</span>
+        <h2>Useful Shortcuts</h2>
+      </div>
+    </div>
+
+    <div class="shortcut-grid">
+
+      <div><kbd>Ctrl</kbd> + <kbd>C</kbd><span>Copy</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>V</kbd><span>Paste</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>Z</kbd><span>Undo</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>S</kbd><span>Save</span></div>
+      <div><kbd>Alt</kbd> + <kbd>Tab</kbd><span>Switch App</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>F</kbd><span>Find</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>T</kbd><span>New Tab</span></div>
+      <div><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd><span>Restore Tab</span></div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+    <div class="footer-links">
+      <a href="index.html">Typing Test</a>
+      <a href="progress.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="tips.html">Trainer</a>
+      <a href="shortcuts.html">Quiz</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="script.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

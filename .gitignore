@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Local database (contains password hashes - never commit)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Firebase emulator cache & logs
+.firebase/
+*.log
+
+# Local build output
+.dist/
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor & OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

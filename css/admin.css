@@ -1,0 +1,167 @@
+/* =========================================================
+   TYPEMASTER - COMMAND CONSOLE EXTRAS
+   Complements style.css (the shared HUD design system).
+   Only styles that are missing from style.css live here.
+   ========================================================= */
+
+/* Stacked KPI grids need vertical rhythm */
+.admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+/* Analytics range selector spacing */
+#rangeBtns {
+  margin-bottom: 18px;
+}
+
+/* Wide admin tables scroll horizontally instead of squeezing */
+.table-mid table {
+  min-width: 980px;
+}
+
+.table-wide table {
+  min-width: 1280px;
+}
+
+/* Modals that hold dense records */
+.modal-content.wide {
+  max-width: 780px;
+}
+
+.admin-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.admin-modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 21px;
+}
+
+.admin-modal-head .row-actions {
+  justify-content: flex-start;
+}
+
+/* Section eyebrows inside modal bodies */
+#userModalBody .eyebrow,
+#testModalBody .eyebrow {
+  display: block;
+  margin-top: 24px;
+}
+
+#userModalBody .legend-list,
+#testModalBody .legend-list {
+  margin-bottom: 6px;
+}
+
+/* Toggle switches (settings) */
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 46px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: left 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.switch:checked {
+  background: rgba(var(--cyan-rgb), 0.16);
+  border-color: var(--cyan);
+}
+
+.switch:checked::after {
+  left: 24px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(var(--cyan-rgb), 0.8);
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 17px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.switch-row label {
+  cursor: pointer;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+
+.switch-row label strong {
+  display: block;
+  font-family: var(--font-data);
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.switch-row label small {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Disabled states for admin action buttons */
+.danger-btn:disabled,
+.secondary-btn:disabled,
+.ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Retry affordance inside error state blocks */
+.retry-btn {
+  margin-top: 14px;
+}
+
+/* Sidebar count badge (Feedback: messages still "new") */
+.admin-nav-item .badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}

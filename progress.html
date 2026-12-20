@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your TypeMaster dashboard: performance analytics, typing history, insights and account settings.">
+  <title>Dashboard — TypeMaster</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2300e5ff'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%2305070a'>⌨</text></svg>">
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#dashMain">Skip to dashboard</a>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="logo-box">⌨</span>
+      <div>
+        <h2>TypeMaster</h2>
+        <small>HUD Typing Platform</small>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Typing Test</a>
+      <a href="tips.html">Trainer</a>
+      <a href="shortcuts.html">Shortcut Quiz</a>
+      <a class="active" href="progress.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <div id="authArea"></div>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+
+  <main class="container page-container" id="dashMain">
+
+    <!-- HEADER -->
+    <section class="dash-head">
+      <div>
+        <span class="eyebrow">PERSONAL PERFORMANCE DECK</span>
+        <h1 id="dashTitle">Operator Dashboard</h1>
+        <p id="dashSub">Loading your records…</p>
+      </div>
+
+      <div class="dash-actions">
+        <a class="secondary-btn" href="leaderboard.html">Leaderboard</a>
+        <a class="primary-btn" href="index.html">New Test →</a>
+      </div>
+    </section>
+
+    <!-- GUEST NOTICE -->
+    <div class="alert alert-info hidden" id="guestBanner">
+      You are browsing in guest mode — results are stored on this device only.
+      <a class="link" href="login.html?next=progress.html">Sign in</a> to keep a permanent,
+      synced history and unlock analytics, or <a class="link" href="signup.html">create a free account</a>.
+    </div>
+
+    <div class="alert alert-error hidden" id="loadError"></div>
+
+    <!-- TABS -->
+    <div class="tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="history">History</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="analytics">Analytics</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="profile">Profile</button>
+    </div>
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="tab-panel active" data-panel="overview" role="tabpanel">
+
+      <div class="grid-4" style="margin-bottom:20px">
+        <div class="stat-tile">
+          <span class="stat-icon">📝</span>
+          <div class="stat-body">
+            <span class="stat-label">Total Tests</span>
+            <strong class="stat-value" id="statTests">—</strong>
+            <span class="stat-sub" id="statTestsSub">0 today</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">⚡</span>
+          <div class="stat-body">
+            <span class="stat-label">Best WPM</span>
+            <strong class="stat-value cyan" id="statBest">—</strong>
+            <span class="stat-sub" id="statBestSub">personal record</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">📊</span>
+          <div class="stat-body">
+            <span class="stat-label">Average WPM</span>
+            <strong class="stat-value" id="statAvg">—</strong>
+            <span class="stat-sub" id="statAvgSub">all time</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">🎯</span>
+          <div class="stat-body">
+            <span class="stat-label">Average Accuracy</span>
+            <strong class="stat-value green" id="statAcc">—</strong>
+            <span class="stat-sub" id="statAccSub">all time</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">⏱️</span>
+          <div class="stat-body">
+            <span class="stat-label">Practice Time</span>
+            <strong class="stat-value" id="statTime">—</strong>
+            <span class="stat-sub" id="statTimeSub">total logged</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">🔥</span>
+          <div class="stat-body">
+            <span class="stat-label">Streak</span>
+            <strong class="stat-value" id="statStreak">—</strong>
+            <span class="stat-sub" id="statStreakSub">consecutive days</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">⭐</span>
+          <div class="stat-body">
+            <span class="stat-label">Experience</span>
+            <strong class="stat-value" id="statXp">—</strong>
+            <span class="stat-sub">total XP</span>
+          </div>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-icon">📈</span>
+          <div class="stat-body">
+            <span class="stat-label">Improvement</span>
+            <strong class="stat-value" id="statImprovement">—</strong>
+            <span class="stat-sub" id="statImprovementSub">first half → recent half</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">WPM Progression <small>Last 30 days · daily average</small></h2>
+          </div>
+          <div class="chart-box" id="wpmChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Accuracy Progression <small>Last 30 days · daily average</small></h2>
+          </div>
+          <div class="chart-box" id="accChart"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Practice Activity <small>Last 30 days</small></h2>
+          </div>
+          <div class="chart-box" id="activityHeat"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Performance Insights <small>Computed from your stored results</small></h2>
+          </div>
+          <div id="insightsList"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Difficulty Breakdown <small>Tests by level</small></h2>
+          </div>
+          <div class="chart-box" id="difficultyDonut"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Recent Runs <small>Latest 5 results</small></h2>
+          </div>
+          <div id="recentRuns"></div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="achievements-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">UNLOCK REWARDS</span>
+            <h2>Achievements</h2>
+          </div>
+        </div>
+
+        <div class="achievement-grid">
+          <div class="achievement" data-achievement="first">
+            <div>🎯</div>
+            <h3>First Step</h3>
+            <p>Complete your first test</p>
+          </div>
+
+          <div class="achievement" data-achievement="speed">
+            <div>⚡</div>
+            <h3>Speed Demon</h3>
+            <p>Reach 50 WPM</p>
+          </div>
+
+          <div class="achievement" data-achievement="accuracy">
+            <div>🏹</div>
+            <h3>Accuracy Master</h3>
+            <p>Reach 98% accuracy</p>
+          </div>
+
+          <div class="achievement" data-achievement="tests">
+            <div>📚</div>
+            <h3>Dedicated Learner</h3>
+            <p>Complete 10 tests</p>
+          </div>
+
+          <div class="achievement" data-achievement="streak">
+            <div>🔥</div>
+            <h3>Consistency King</h3>
+            <p>Maintain a 3 day streak</p>
+          </div>
+
+          <div class="achievement" data-achievement="ninja">
+            <div>🥷</div>
+            <h3>Shortcut Ninja</h3>
+            <p>Score 8+ in Shortcut Quiz</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section class="tab-panel" data-panel="history" role="tabpanel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Typing History <small>Every stored test · newest first</small></h2>
+        </div>
+
+        <div class="filter-bar">
+          <select id="historyDifficulty" aria-label="Filter by difficulty">
+            <option value="">All difficulties</option>
+            <option value="easy">Beginner</option>
+            <option value="medium">Intermediate</option>
+            <option value="hard">Advanced</option>
+          </select>
+          <input type="date" id="historyFrom" aria-label="From date">
+          <input type="date" id="historyTo" aria-label="To date">
+          <span class="spacer"></span>
+          <button class="mini-btn" id="historyRefresh" type="button">Apply</button>
+        </div>
+
+        <div id="historyRegion">
+          <div class="state-block state-loading">Loading history…</div>
+        </div>
+
+        <div class="pagination hidden" id="historyPager">
+          <span id="historyPageInfo">—</span>
+          <div class="pages">
+            <button class="mini-btn" id="historyPrev" type="button">← Prev</button>
+            <button class="mini-btn" id="historyNext" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANALYTICS ================= -->
+    <section class="tab-panel" data-panel="analytics" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Weekly Performance <small>Average WPM per week · last 12 weeks</small></h2>
+          </div>
+          <div class="chart-box" id="weeklyChart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Daily Volume <small>Tests completed per day · last 30 days</small></h2>
+          </div>
+          <div class="chart-box" id="dailyChart"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Monthly Summary <small>Last 6 months</small></h2>
+          </div>
+          <div id="monthlyRegion">
+            <div class="state-block state-loading">Loading…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Consistency Index <small>Based on your last 10 runs</small></h2>
+          </div>
+          <div class="chart-box" id="consistencyChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE ================= -->
+    <section class="tab-panel" data-panel="profile" role="tabpanel">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Account <small>Your profile information</small></h2>
+          </div>
+
+          <div class="history-item" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
+            <span>Name</span><strong id="profileName">—</strong>
+          </div>
+          <div class="history-item" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
+            <span>Email</span><strong id="profileEmail">—</strong>
+          </div>
+          <div class="history-item" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
+            <span>Member since</span><strong id="profileJoined">—</strong>
+          </div>
+          <div class="history-item" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
+            <span>Role</span><strong id="profileRole">—</strong>
+          </div>
+
+          <form id="profileForm" novalidate>
+            <div class="form-field">
+              <label for="profileNameInput">Display name</label>
+              <input type="text" id="profileNameInput" maxlength="60" autocomplete="name">
+              <span class="field-error" id="profileNameError"></span>
+            </div>
+            <button class="primary-btn" id="saveProfile" type="submit">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Security <small>Change your password</small></h2>
+          </div>
+
+          <form id="passwordForm" novalidate>
+            <div class="form-field">
+              <label for="currentPassword">Current password</label>
+              <input type="password" id="currentPassword" autocomplete="current-password">
+              <span class="field-error" id="currentPasswordError"></span>
+            </div>
+            <div class="form-field">
+              <label for="newPassword">New password</label>
+              <input type="password" id="newPassword" autocomplete="new-password">
+              <div class="password-meter" id="passwordMeter" data-score="0"><i></i><i></i><i></i><i></i></div>
+              <span class="field-error" id="newPasswordError"></span>
+            </div>
+            <div class="form-field">
+              <label for="confirmPassword">Confirm new password</label>
+              <input type="password" id="confirmPassword" autocomplete="new-password">
+              <span class="field-error" id="confirmPasswordError"></span>
+            </div>
+            <button class="primary-btn" id="savePassword" type="submit">Change Password</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Session <small>Manage this device</small></h2>
+        </div>
+        <div class="dash-actions">
+          <button class="secondary-btn" id="logoutBtn" type="button">Sign Out</button>
+          <button class="danger-btn" id="clearLocalBtn" type="button">Clear Local Device Data</button>
+        </div>
+        <p class="cell-muted" style="margin-top:14px">
+          “Clear local device data” removes guest-mode records stored in this browser.
+          Results already saved to your account are never affected.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RESULT DETAIL MODAL -->
+  <div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-content">
+      <button class="close-modal" id="closeDetail" type="button" aria-label="Close details">×</button>
+      <div class="result-top">
+        <span>RESULT RECORD</span>
+        <h2 id="detailTitle">Test Details</h2>
+      </div>
+      <div id="detailBody"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="detailCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+      <div class="footer-links">
+        <a href="index.html">Typing Test</a>
+        <a href="progress.html">Dashboard</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="tips.html">Trainer</a>
+        <a href="shortcuts.html">Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

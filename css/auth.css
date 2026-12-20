@@ -1,0 +1,119 @@
+/* =========================================================
+   TYPEMASTER - AUTH PAGE ADDITIONS
+   Small helpers that are not part of the core design system.
+   Loaded after style.css, auth pages only.
+========================================================= */
+
+/* The card group in style.css adds a bottom margin; inside the
+   two-column auth shell it only creates imbalance. */
+.auth-shell > .auth-card {
+  margin-bottom: 0;
+}
+
+/* Password show/hide toggle pinned inside the input. */
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 78px;
+}
+
+.pw-wrap .pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+
+/* Full-width primary action inside auth cards. */
+.auth-card .full-btn {
+  width: 100%;
+}
+
+/* Live password strength note under the meter bars. */
+.pw-meter-note {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--font-data);
+  font-size: 11.5px;
+  color: var(--muted);
+  min-height: 16px;
+}
+
+/* Narrow single-card layout (forgot / reset password). */
+.auth-narrow {
+  max-width: 560px;
+}
+
+/* =========================================================
+   GOOGLE SIGN-IN
+   Revealed by js/auth.js only when a Firebase project is
+   configured, so the local-server build never shows it.
+========================================================= */
+
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 4px;
+  font-family: var(--font-data);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.google-btn:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--hud-line);
+  box-shadow: 0 0 0 1px rgba(var(--cyan-rgb), 0.14);
+}
+
+.google-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.google-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.google-g {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* "or use email" rule between the Google button and the form. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.auth-divider span {
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}

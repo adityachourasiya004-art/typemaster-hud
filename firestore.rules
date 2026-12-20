@@ -1,0 +1,217 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* =========================================================
+       HELPERS
+       - Every user document carries its own `role`, so admin is
+         checked with a single get() against the caller's document.
+       - get() reads data without evaluating the target document's
+         rules, so this cannot recurse.
+    ========================================================= */
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    /* Suspended accounts cannot record new results or appear on the
+       board - mirrors the server-side "This account has been
+       suspended." check on sign-in. */
+    function isActiveUser(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.status == 'active';
+    }
+
+    function validName(value) {
+      return value is string && value.size() >= 2 && value.size() <= 60;
+    }
+
+    function validEmail(value) {
+      return value is string && value.size() >= 3 && value.size() <= 254;
+    }
+
+    function isIsoDate(value) {
+      return value is string && value.size() >= 10 && value.size() <= 40;
+    }
+
+    function inRange(value, low, high) {
+      return value is number && value >= low && value <= high;
+    }
+
+    /* =========================================================
+       USERS  (also carries the denormalised stats used by the
+       dashboard, admin console and leaderboard)
+    ========================================================= */
+
+    match /users/{uid} {
+
+      function validStats(stats) {
+        return stats.totalTests is int && stats.totalTests >= 0
+          && stats.bestWpm is int && stats.bestWpm >= 0 && stats.bestWpm <= 1000
+          && stats.averageWpm is number && stats.averageWpm >= 0
+          && stats.averageAccuracy is number && stats.averageAccuracy >= 0
+          && stats.averageAccuracy <= 100
+          && stats.totalPracticeSeconds is int && stats.totalPracticeSeconds >= 0;
+      }
+
+      allow read: if isSelf(uid) || isAdmin();
+
+      /* A user may only ever create their own document, and always
+         as a plain active member - privilege escalation on create is
+         impossible. */
+      allow create: if isSelf(uid)
+        && validName(request.resource.data.name)
+        && validEmail(request.resource.data.email)
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'active'
+        && request.resource.data.xp is int && request.resource.data.xp >= 0
+        && validStats(request.resource.data.stats)
+        && isIsoDate(request.resource.data.createdAt);
+
+      /* Self-service updates may change cosmetic fields and progress
+         counters only: role, status, email and createdAt are pinned
+         so an account can never promote, re-key or back-date itself. */
+      allow update: if isAdmin()
+        || (isSelf(uid)
+            && validName(request.resource.data.name)
+            && request.resource.data.email == resource.data.email
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.createdAt == resource.data.createdAt
+            && request.resource.data.xp is int
+            && request.resource.data.xp >= 0
+            && request.resource.data.xp <= 1000000000
+            && validStats(request.resource.data.stats));
+
+      allow delete: if isAdmin();
+    }
+
+    /* =========================================================
+       TYPING RESULTS  (immutable once written)
+    ========================================================= */
+
+    match /users/{uid}/results/{resultId} {
+
+      function validResult(d) {
+        return d.wpm is int && d.wpm >= 0 && d.wpm <= 1000
+          && d.cpm is int && d.cpm >= 0 && d.cpm <= 10000
+          && d.accuracy is number && d.accuracy >= 0 && d.accuracy <= 100
+          && d.correct_characters is int && d.correct_characters >= 0 && d.correct_characters <= 200000
+          && d.incorrect_characters is int && d.incorrect_characters >= 0 && d.incorrect_characters <= 200000
+          && d.backspaces is int && d.backspaces >= 0 && d.backspaces <= 200000
+          && d.mistakes is int && d.mistakes >= 0 && d.mistakes <= 200000
+          && d.duration is int && d.duration >= 10 && d.duration <= 3600
+          && d.difficulty in ['easy', 'medium', 'hard']
+          && d.category is string && d.category.size() <= 40
+          && d.source in ['live', 'legacy']
+          && d.client_key is string && d.client_key.size() <= 80
+          && isIsoDate(d.created_at);
+      }
+
+      allow read: if isSelf(uid) || isAdmin();
+
+      allow create: if isSelf(uid)
+        && isActiveUser(uid)
+        && validResult(request.resource.data);
+
+      /* Results are historical records: never editable in place. */
+      allow update: if false;
+
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
+    /* Collection-group reads power the admin results table and the
+       cross-account analytics charts. */
+    match /{path=**}/results/{resultId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    /* =========================================================
+       LEADERBOARD  (public read, owner-maintained entry)
+    ========================================================= */
+
+    match /leaderboard/{uid} {
+
+      function validEntry(d) {
+        return validName(d.name)
+          && d.bestWpm is int && d.bestWpm >= 0 && d.bestWpm <= 1000
+          && d.averageWpm is number && d.averageWpm >= 0 && d.averageWpm <= 1000
+          && d.averageAccuracy is number && d.averageAccuracy >= 0 && d.averageAccuracy <= 100
+          && d.totalTests is int && d.totalTests >= 0
+          && d.practiceSeconds is int && d.practiceSeconds >= 0
+          && d.xp is int && d.xp >= 0
+          && d.updatedAt is string;
+      }
+
+      allow read: if true;
+
+      allow create, update: if isSelf(uid)
+        && isActiveUser(uid)
+        && validEntry(request.resource.data);
+
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
+    /* =========================================================
+       FEEDBACK  (support chatbot widget)
+       - any signed-in account may file its own message
+       - only administrators may read, triage or delete
+       Guests cannot file feedback in Firebase mode: the rules
+       deliberately reject unauthenticated writes, so the widget
+       reports the real 401 instead of a fake success.
+    ========================================================= */
+
+    match /feedback/{id} {
+
+      function validFeedback(d) {
+        return d.category in ['bug', 'idea', 'compliment', 'other']
+          && d.message is string && d.message.size() >= 5 && d.message.size() <= 2000
+          && d.uid is string && d.uid == request.auth.uid
+          && d.name is string && d.name.size() <= 60
+          && d.email is string && d.email.size() <= 254
+          && d.status == 'new'
+          && d.createdAt == request.time;
+      }
+
+      allow create: if signedIn() && validFeedback(request.resource.data);
+
+      allow read: if isAdmin();
+
+      /* Triage only: status flips between new and handled, nothing else. */
+      allow update: if isAdmin()
+        && request.resource.data.category == resource.data.category
+        && request.resource.data.message == resource.data.message
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.status in ['new', 'handled'];
+
+      allow delete: if isAdmin();
+    }
+
+    /* =========================================================
+       SITE SETTINGS  (read by everyone, written by admins only)
+    ========================================================= */
+
+    match /settings/site {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* =========================================================
+       EVERYTHING ELSE IS CLOSED
+    ========================================================= */
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

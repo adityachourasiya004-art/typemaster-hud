@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Trainer - TypeMaster</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white'>⌨</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand"><span class="logo-box">⌨</span><div><h2>TypeMaster</h2><small>HUD Typing Platform</small></div></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Typing Test</a>
+      <a href="shortcuts.html">Shortcut Quiz</a>
+      <a class="active" href="tips.html">Trainer</a>
+      <a href="progress.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <div id="authArea"></div>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+
+  <main class="container page-container">
+    <section class="page-hero">
+      <span class="badge">🖐️ STEP BY STEP PRACTICE</span>
+      <h1>Typing <span>Trainer</span></h1>
+      <p>Choose a lesson and practice the correct keys using the correct fingers.</p>
+    </section>
+
+    <section id="fingerPractice" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">INTERACTIVE GUIDE</p><h2>Learn Proper Finger Placement</h2></div>
+        <p>Keep your fingers on the home row and use the highlighted finger for each key.</p>
+      </div>
+
+      <div class="finger-guide-card">
+        <div class="guide-info">
+          <span class="guide-badge">INTERACTIVE GUIDE</span>
+          <h3>Learn Proper Finger Placement</h3>
+          <p>Use the correct finger for each key. Start slowly and build accuracy before speed.</p>
+          <div class="finger-info">
+            <div><span class="finger-dot pinky"></span>Little Finger</div>
+            <div><span class="finger-dot ring"></span>Ring Finger</div>
+            <div><span class="finger-dot middle"></span>Middle Finger</div>
+            <div><span class="finger-dot index"></span>Index Finger</div>
+          </div>
+        </div>
+        <div class="keyboard-3d" aria-label="Keyboard finger placement guide">
+          <div class="keyboard-row"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span></div>
+          <div class="keyboard-row"><span>A</span><span>S</span><span>D</span><span class="home-key">F</span><span>G</span><span>H</span><span class="home-key">J</span><span>K</span><span>L</span><span>;</span></div>
+          <div class="keyboard-row"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span></div>
+          <div class="keyboard-space">SPACE</div>
+        </div>
+      </div>
+
+      <div class="lesson-levels">
+        <button class="lesson-card active" data-level="home" type="button"><span class="lesson-number">LESSON 01</span><h3>Home Row</h3><p>Practice A S D F J K L ;</p><span class="lesson-action">Start Practice →</span></button>
+        <button class="lesson-card" data-level="top" type="button"><span class="lesson-number">LESSON 02</span><h3>Top Row</h3><p>Practice Q W E R T Y U I O P</p><span class="lesson-action">Start Practice →</span></button>
+        <button class="lesson-card" data-level="bottom" type="button"><span class="lesson-number">LESSON 03</span><h3>Bottom Row</h3><p>Practice Z X C V B N M</p><span class="lesson-action">Start Practice →</span></button>
+        <button class="lesson-card" data-level="speed" type="button"><span class="lesson-number">LESSON 04</span><h3>Speed Challenge</h3><p>Practice random keys with correct finger usage.</p><span class="lesson-action">Start Challenge →</span></button>
+      </div>
+
+      <div class="key-test-card">
+        <div class="key-test-header"><div><p class="eyebrow">KEY PRACTICE TEST</p><h3 id="lessonTitle">Home Row Practice</h3></div><div class="lesson-status">Level: <strong id="selectedLevel">1</strong></div></div>
+        <div class="key-test-main">
+          <div class="target-key-area"><span>PRESS THIS KEY</span><div id="targetKey" class="target-key">A</div><p id="fingerHint">Press Start Test to begin.</p></div>
+          <div class="test-progress"><div class="progress-top"><span>Progress</span><strong id="keyProgressText">0 / 10</strong></div><div class="lesson-progress-bar"><div id="keyProgressBar"></div></div><p id="keyTestMessage">Select a level and press Start Test.</p></div>
+        </div>
+        <div class="key-test-actions"><button id="startKeyTest" class="primary-btn" type="button">▶ Start Test</button><button id="restartKeyTest" class="secondary-btn" type="button">↻ Restart</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+      <div class="footer-links">
+        <a href="index.html">Typing Test</a>
+        <a href="progress.html">Dashboard</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="tips.html">Trainer</a>
+        <a href="shortcuts.html">Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="script.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

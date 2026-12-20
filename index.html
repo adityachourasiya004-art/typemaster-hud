@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TypeMaster - a futuristic HUD typing test platform. Measure your WPM, CPM and accuracy with persistent history, analytics and leaderboards." />
+
+  <title>TypeMaster — HUD Typing Test</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2300e5ff'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%2305070a'>⌨</text></svg>">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#typingSection">Skip to typing test</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="logo-box">⌨</span>
+      <div>
+        <h2>TypeMaster</h2>
+        <small>HUD Typing Platform</small>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a class="active" href="index.html">Typing Test</a>
+      <a href="tips.html">Trainer</a>
+      <a href="shortcuts.html">Shortcut Quiz</a>
+      <a href="progress.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <div id="authArea"></div>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="badge">SYS // TYPING PERFORMANCE DECK</span>
+
+        <h1>
+          Type Faster.
+          <span>Prove It Live.</span>
+        </h1>
+
+        <p>
+          A precision typing instrument: timed runs, live WPM / CPM telemetry,
+          character-level error tracking and a permanent performance record that
+          survives refresh, restart and reboots.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" id="heroStart" type="button">Start Typing →</button>
+          <a class="secondary-btn" href="tips.html">Finger Trainer</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="radar" aria-hidden="true"></div>
+
+        <div class="hero-stat">
+          <span>⚡</span>
+          <div>
+            <strong id="heroBestWpm">0 WPM</strong>
+            <small>Best Speed</small>
+          </div>
+        </div>
+
+        <div class="hero-stat">
+          <span>🎯</span>
+          <div>
+            <strong id="heroBestAccuracy">0%</strong>
+            <small>Average Accuracy</small>
+          </div>
+        </div>
+
+        <div class="hero-stat">
+          <span>🔥</span>
+          <div>
+            <strong id="heroStreak">0 Days</strong>
+            <small>Practice Streak</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- DAILY CHALLENGE -->
+    <section class="daily-challenge">
+      <div class="challenge-icon">🔥</div>
+
+      <div class="challenge-text">
+        <span>DAILY CHALLENGE</span>
+        <h3 id="challengeText">Complete a 60 second test with 95% accuracy.</h3>
+        <p>Complete it and earn XP for your TypeMaster profile.</p>
+      </div>
+
+      <div class="challenge-reward">
+        <strong>+75 XP</strong>
+        <small>Reward</small>
+      </div>
+    </section>
+
+
+    <!-- PRACTICE SETTINGS -->
+    <section class="control-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PRACTICE SETTINGS</span>
+          <h2>Configure The Run</h2>
+        </div>
+
+        <div class="dash-actions">
+          <button class="secondary-btn" id="soundBtn" type="button" aria-pressed="true">🔊 Sound On</button>
+          <button class="focus-btn secondary-btn" id="focusModeBtn" type="button">⛶ Focus Mode</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="setting">
+          <label for="category">Practice Category</label>
+          <select id="category">
+            <option value="general">General English</option>
+            <option value="education">Education</option>
+            <option value="technology">Technology</option>
+            <option value="programming">Programming</option>
+            <option value="code">Code Typing</option>
+            <option value="custom">Custom Text</option>
+          </select>
+        </div>
+
+        <div class="setting">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Beginner</option>
+            <option value="medium" selected>Intermediate</option>
+            <option value="hard">Advanced</option>
+          </select>
+        </div>
+
+        <div class="setting">
+          <label for="customTime">Duration</label>
+          <div class="timer-options">
+            <button class="time-btn" type="button" data-time="15">15s</button>
+            <button class="time-btn" type="button" data-time="30">30s</button>
+            <button class="time-btn active" type="button" data-time="60">60s</button>
+            <button class="time-btn" type="button" data-time="120">2m</button>
+          </div>
+          <input id="customTime" type="number" min="10" max="600" step="5" value="60"
+                 placeholder="Custom seconds" aria-label="Custom duration in seconds" />
+        </div>
+      </div>
+
+      <!-- CUSTOM TEXT -->
+      <div class="custom-text-box hidden" id="customTextBox">
+        <label for="customText">Paste Your Own Text</label>
+        <textarea id="customText"
+          placeholder="Paste your notes, essay, paragraph or any text here..."></textarea>
+        <button class="secondary-btn" id="loadCustomText" type="button">Load Custom Text</button>
+      </div>
+    </section>
+
+
+    <!-- LIVE STATS -->
+    <section class="live-stats" aria-label="Live typing statistics">
+      <div class="live-stat">
+        <span>Time</span>
+        <strong id="timer">01:00</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>WPM</span>
+        <strong id="wpm">0</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>CPM</span>
+        <strong id="cpm">0</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>Accuracy</span>
+        <strong id="accuracy">100%</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>Correct</span>
+        <strong id="correct">0</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>Errors</span>
+        <strong id="errors">0</strong>
+      </div>
+
+      <div class="live-stat">
+        <span>Words</span>
+        <strong id="words">0</strong>
+      </div>
+    </section>
+
+    <div class="test-progress-bar" id="testProgress" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100">
+      <i></i>
+    </div>
+
+
+    <!-- TYPING AREA -->
+    <section class="typing-card" id="typingSection">
+      <div class="typing-header">
+        <div>
+          <span class="eyebrow">LIVE TYPING TEST</span>
+          <h2>Start Typing</h2>
+          <p>Type the highlighted text exactly as shown. The clock starts on your first keystroke.</p>
+        </div>
+
+        <button class="new-text-btn" id="changeTextBtn" type="button">↻ New Text</button>
+      </div>
+
+      <div id="textDisplay" class="text-display" aria-live="off"></div>
+
+      <textarea
+        id="typingInput"
+        placeholder="Click here and start typing..."
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        aria-label="Typing input area"
+      ></textarea>
+
+      <div class="typing-actions">
+        <button class="primary-btn" id="startBtn" type="button">Start Test</button>
+        <button class="secondary-btn" id="retryBtn" type="button">↻ Retry</button>
+
+        <div class="paragraph-status">
+          Paragraph <strong id="paragraphNumber">1</strong>
+        </div>
+      </div>
+
+      <div class="shortcut-hint" aria-hidden="true">
+        <span><kbd>Alt</kbd> + <kbd>R</kbd> restart</span>
+        <span><kbd>Alt</kbd> + <kbd>N</kbd> new text</span>
+        <span><kbd>Alt</kbd> + <kbd>F</kbd> focus mode</span>
+        <span id="saveStatus">Guest mode — stored on this device</span>
+      </div>
+    </section>
+
+
+    <!-- QUICK LEARNING -->
+    <section class="feature-grid">
+      <a href="tips.html" class="feature-card">
+        <div class="feature-icon">🖐️</div>
+        <h3>Finger Trainer</h3>
+        <p>Learn exactly which finger should press each key, with live key drills.</p>
+        <span>Start Training →</span>
+      </a>
+
+      <a href="shortcuts.html" class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Shortcut Quiz</h3>
+        <p>Test your Windows, browser, office and coding shortcut knowledge.</p>
+        <span>Start Quiz →</span>
+      </a>
+
+      <a href="progress.html" class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Your Dashboard</h3>
+        <p>Progress graphs, history, insights and account settings — all stored server-side.</p>
+        <span>View Dashboard →</span>
+      </a>
+
+      <a href="leaderboard.html" class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Leaderboard</h3>
+        <p>See how your speed and accuracy rank against every other operator.</p>
+        <span>View Rankings →</span>
+      </a>
+    </section>
+
+  </main>
+
+
+  <!-- RESULT MODAL -->
+  <div class="modal hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-content result-modal">
+      <button class="close-modal" id="closeResult" type="button" aria-label="Close results">×</button>
+
+      <div class="result-top">
+        <div class="result-trophy">🏆</div>
+        <span>TEST COMPLETED</span>
+        <h2 id="resultTitle">Run Complete</h2>
+        <p id="resultMessage"></p>
+      </div>
+
+      <div class="main-score">
+        <strong id="resultWpm">0</strong>
+        <span>WORDS PER MINUTE</span>
+      </div>
+
+      <div class="result-grid">
+        <div>
+          <span>Accuracy</span>
+          <strong id="resultAccuracy">0%</strong>
+        </div>
+        <div>
+          <span>CPM</span>
+          <strong id="resultCpm">0</strong>
+        </div>
+        <div>
+          <span>Errors</span>
+          <strong id="resultErrors">0</strong>
+        </div>
+        <div>
+          <span>Words</span>
+          <strong id="resultWords">0</strong>
+        </div>
+        <div>
+          <span>Duration</span>
+          <strong id="resultDuration">00:00</strong>
+        </div>
+        <div>
+          <span>XP Earned</span>
+          <strong id="resultXp">+0</strong>
+        </div>
+        <div>
+          <span>Level</span>
+          <strong id="resultLevelShort">—</strong>
+        </div>
+        <div>
+          <span>Streak</span>
+          <strong id="resultStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="level-result">
+        <span>Your Typing Level</span>
+        <h3 id="typingLevel">BEGINNER</h3>
+        <p id="nextLevelText"></p>
+      </div>
+
+      <div class="coach-box">
+        <span>🤖 TYPEMASTER COACH</span>
+        <p id="coachSuggestion"></p>
+      </div>
+
+      <div class="mistake-box">
+        <h3>⌨️ Mistake Analysis</h3>
+        <div id="mistakeAnalysis">No major mistakes detected.</div>
+      </div>
+
+      <div class="graph-box">
+        <h3>Performance Summary</h3>
+        <div class="simple-chart">
+          <div class="chart-bar">
+            <span>Speed</span>
+            <div><i id="speedBar"></i></div>
+          </div>
+          <div class="chart-bar">
+            <span>Accuracy</span>
+            <div><i id="accuracyBar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info" id="resultSave">Result will be saved.</div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" id="resultRetry" type="button">Try Again</button>
+        <a class="secondary-btn" href="progress.html">View Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+      <div class="footer-links">
+        <a href="index.html">Typing Test</a>
+        <a href="progress.html">Dashboard</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="tips.html">Trainer</a>
+        <a href="shortcuts.html">Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="script.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

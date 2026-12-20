@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TypeMaster global leaderboard: rank by best speed, average speed, accuracy or volume of practice." />
+
+  <title>Leaderboard — TypeMaster</title>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2300e5ff'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%2305070a'>⌨</text></svg>">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#boardMain">Skip to leaderboard</a>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="logo-box">⌨</span>
+      <div>
+        <h2>TypeMaster</h2>
+        <small>HUD Typing Platform</small>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Typing Test</a>
+      <a href="tips.html">Trainer</a>
+      <a href="shortcuts.html">Shortcut Quiz</a>
+      <a href="progress.html">Dashboard</a>
+      <a class="active" href="leaderboard.html">Leaderboard</a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <div id="authArea"></div>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+
+  <main class="container page-container" id="boardMain">
+
+    <section class="dash-head">
+      <div>
+        <span class="eyebrow">GLOBAL RANKINGS</span>
+        <h1>Leaderboard</h1>
+        <p id="boardSub">Loading rankings…</p>
+      </div>
+
+      <div class="dash-actions">
+        <a class="secondary-btn" href="progress.html">My Dashboard</a>
+        <a class="primary-btn" href="index.html">Take A Test →</a>
+      </div>
+    </section>
+
+    <div class="alert alert-error hidden" id="boardError"></div>
+
+    <!-- MODE SELECTOR -->
+    <div class="control-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">RANKING MODE</span>
+          <h2>Choose The Metric</h2>
+        </div>
+
+        <div class="timer-options" role="group" aria-label="Ranking mode">
+          <button class="time-btn active" type="button" data-mode="best">Best WPM</button>
+          <button class="time-btn" type="button" data-mode="average">Avg WPM</button>
+          <button class="time-btn" type="button" data-mode="accuracy">Accuracy</button>
+          <button class="time-btn" type="button" data-mode="tests">Volume</button>
+        </div>
+      </div>
+
+      <p class="cell-muted" id="modeHelp">
+        Ranked by each operator’s personal best speed. Only active accounts with at least one stored test are listed.
+      </p>
+    </div>
+
+    <!-- PODIUM -->
+    <section class="podium hidden" id="podium" aria-label="Top three operators"></section>
+
+    <!-- FULL TABLE -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Full Rankings <small id="boardCount">—</small></h2>
+        <button class="mini-btn" id="refreshBoard" type="button">↻ Refresh</button>
+      </div>
+
+      <div id="boardRegion">
+        <div class="state-block state-loading">Loading rankings…</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">How Ranking Works</h2>
+      </div>
+      <div class="grid-3">
+        <div class="history-item" style="grid-template-columns:1fr">
+          <strong>Real records only</strong>
+          <span class="cell-muted">Every entry comes from a completed typing test stored in the database. Nothing is generated or faked.</span>
+        </div>
+        <div class="history-item" style="grid-template-columns:1fr">
+          <strong>Suspended accounts excluded</strong>
+          <span class="cell-muted">Administrators can suspend accounts; suspended operators drop out of all rankings immediately.</span>
+        </div>
+        <div class="history-item" style="grid-template-columns:1fr">
+          <strong>Accuracy breaks ties</strong>
+          <span class="cell-muted">When two operators share a score, the higher average accuracy is placed first.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TYPEMASTER // HUD TYPING PLATFORM · v2.0</p>
+      <div class="footer-links">
+        <a href="index.html">Typing Test</a>
+        <a href="progress.html">Dashboard</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="tips.html">Trainer</a>
+        <a href="shortcuts.html">Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
